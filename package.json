@@ -15,7 +15,14 @@
     "rewire": "9.0.1"
   },
   "engines": {
-    "node": ">=24.16.0"
+    "node": ">=24"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.0.0",
+      "onFail": "download"
+    }
   },
   "files": [
     "index.js"
@@ -23,6 +30,7 @@
   "license": "MIT",
   "main": "index.js",
   "name": "@inpercima/light-js",
+  "packageManager": "pnpm@12.21.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/inpercima/light-js.git"

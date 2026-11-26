@@ -2,28 +2,22 @@ name: Node CI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/setup@v3
         with:
-          version: 11
+          cache: true
+          require-lockfile: true
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24.16
-          cache: "pnpm"
-
-      - name: Install and Test
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm test
+      - name: Test
+        run: pnpm test
